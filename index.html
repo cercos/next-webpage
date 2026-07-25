@@ -40,34 +40,57 @@
         <span class="hero-mark" aria-hidden="true"><img src="assets/icon-trimmed.png" alt=""></span>
 
         <div class="hero-copy">
-          <p class="eyebrow" data-reveal style="--d: 0">
+          <img class="hero-icon" data-reveal style="--d: 0" src="assets/icon-trimmed.png" alt="" width="60" height="74">
+          <p class="eyebrow" data-reveal style="--d: 1">
             <span class="prompt">&gt;</span> userscript for anonymous imageboards
           </p>
-          <h1 data-reveal style="--d: 1">
+          <h1 data-reveal style="--d: 2">
             4chan-ne<span class="x">XT</span><span class="caret" aria-hidden="true"></span>
           </h1>
-          <p class="lede" data-reveal style="--d: 2">
-            An actively maintained 4chan&nbsp;X fork with compatibility fixes, UI
-            improvements, theme-aware styling, posting upgrades, monitoring tools,
-            and fork-specific features.
-          </p>
-          <div class="actions" data-reveal style="--d: 3" aria-label="Install links">
-            <a class="button primary" href="https://github.com/cercos/4chan-next/releases/latest/download/4chan-neXT.user.js">
-              <span class="button-prompt">$</span> Install userscript
-            </a>
-            <a class="button secondary" href="https://github.com/cercos/4chan-neXT">
-              View source
-            </a>
-          </div>
-          <p class="beta-note" data-reveal style="--d: 4">
-            <span class="prompt">&gt;</span> or <a href="https://raw.githubusercontent.com/cercos/4chan-neXT/beta/builds/4chan-neXT.user.js">install the beta</a> &middot; for testers, expect bugs
-          </p>
-          <p class="hero-meta" data-reveal style="--d: 4">
-            <span class="dot ok" aria-hidden="true"></span> Tampermonkey &middot; Violentmonkey &middot; Greasemonkey compatible
+          <p class="lede" data-reveal style="--d: 3">
+            An actively maintained 4chan&nbsp;X fork with compatibility fixes,
+            UI improvements, and fork-specific features.
           </p>
         </div>
 
-        <figure class="hero-media" data-reveal style="--d: 3">
+        <div class="install-term window" data-reveal style="--d: 4">
+          <div class="window-bar">
+            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="win-title">install</span>
+            <span class="win-status">ready</span>
+          </div>
+          <div class="term-body">
+            <p class="term-line" aria-hidden="true">
+              <span class="prompt">$</span> ./install 4chan-neXT.user.js
+            </p>
+            <div class="actions" aria-label="Install links">
+              <a class="button primary" href="https://github.com/cercos/4chan-next/releases/latest/download/4chan-neXT.user.js">
+                <span class="button-prompt">$</span> Install userscript
+              </a>
+              <a class="button secondary" href="https://github.com/cercos/4chan-neXT">
+                View source
+              </a>
+            </div>
+            <p class="beta-note">
+              <span class="prompt">&gt;</span> or <a href="https://raw.githubusercontent.com/cercos/4chan-neXT/beta/builds/4chan-neXT.user.js">install the beta</a> &middot; for testers, expect bugs
+            </p>
+            <div class="compat">
+              <p class="compat-line">
+                <span class="dot ok" aria-hidden="true"></span>
+                <span>Tampermonkey &middot; Violentmonkey &middot; Greasemonkey <em>(Firefox&nbsp;only)</em></span>
+              </p>
+              <p class="compat-sub">
+                <span class="prompt warn">!</span>
+                <span>on Chromium, enable &ldquo;Allow user scripts&rdquo; on your manager&rsquo;s
+                extension-details page &mdash; or use the
+                <a href="https://github.com/cercos/4chan-neXT/releases">native Chrome extension build</a>,
+                no manager needed</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-media" data-reveal style="--d: 5">
           <div class="window">
             <div class="window-bar">
               <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -95,79 +118,6 @@
           <strong>Themes &amp; custom CSS</strong>
           <span class="ql-arrow" aria-hidden="true">↳</span>
         </a>
-      </section>
-
-      <section class="feature-band">
-        <div class="band-copy">
-          <p class="eyebrow"><span class="prompt">&gt;</span> what it does</p>
-          <h2>Built for day-to-day browsing</h2>
-          <p class="band-lede">
-            neXT keeps the familiar 4chan&nbsp;X workflow and layers practical
-            maintenance over posting, thread watching, filtering, styling, media
-            handling, and linkification.
-          </p>
-        </div>
-        <ul class="feature-list">
-          <li><span class="chk" aria-hidden="true">[<b>✓</b>]</span> Quick Reply drafts, attachment recovery, previews &amp; docking controls</li>
-          <li><span class="chk" aria-hidden="true">[<b>✓</b>]</span> Thread watcher with OP thumbnails, read state &amp; hover previews</li>
-          <li><span class="chk" aria-hidden="true">[<b>✓</b>]</span> Built-in themes, styling-script integration &amp; custom CSS hooks</li>
-          <li><span class="chk" aria-hidden="true">[<b>✓</b>]</span> Responsive filters, catalog search, scrollbar markers &amp; gallery upgrades</li>
-        </ul>
-      </section>
-
-      <section class="compat">
-        <div class="compat-frame">
-          <div class="compat-head">
-            <p class="eyebrow"><span class="prompt">&gt;</span> compatibility</p>
-            <h2>Runs where you browse</h2>
-            <p class="compat-lede">
-              Install through a userscript manager, or grab the native Chrome
-              extension build. neXT auto-updates with every release.
-            </p>
-          </div>
-          <div class="compat-table-wrap">
-            <table class="compat-table">
-              <thead>
-                <tr>
-                  <th scope="col">// install via</th>
-                  <th scope="col">Chrome &middot; Edge &middot; Brave &middot; Opera</th>
-                  <th scope="col">Firefox 78+</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Tampermonkey <em>recommended</em></th>
-                  <td><span class="chk warn" aria-hidden="true">[<b>✓</b>]</span> <em>MV3 &middot; user-scripts toggle</em></td>
-                  <td><span class="chk" aria-hidden="true">[<b>✓</b>]</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Violentmonkey</th>
-                  <td><span class="chk no" aria-hidden="true">[<b>✗</b>]</span> <em>MV2 only</em></td>
-                  <td><span class="chk" aria-hidden="true">[<b>✓</b>]</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Greasemonkey <em>1.14+</em></th>
-                  <td><span class="chk no" aria-hidden="true">[<b>✗</b>]</span> <em>never supported</em></td>
-                  <td><span class="chk" aria-hidden="true">[<b>✓</b>]</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Native extension build <em>zero setup</em></th>
-                  <td><span class="chk" aria-hidden="true">[<b>✓</b>]</span></td>
-                  <td><span class="chk na" aria-hidden="true">[<b>&ndash;</b>]</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="compat-note warn">
-            <span class="prompt">!</span> Chrome dropped Manifest&nbsp;V2 &mdash; MV2-only managers keep working in
-            Firefox and other MV2-capable browsers. On Chromium, Tampermonkey needs
-            &ldquo;Allow user scripts&rdquo; enabled on its extension&nbsp;details page
-            (Chrome&nbsp;138+; Developer&nbsp;Mode on older builds).
-          </p>
-          <p class="compat-note">
-            <span class="prompt">$</span> prefer zero setup on Chrome? use the native Chrome extension build &mdash; no userscript manager needed
-          </p>
-        </div>
       </section>
     </main>
 
