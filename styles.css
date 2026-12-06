@@ -496,6 +496,11 @@ h1 { margin: 0; font-weight: 800; letter-spacing: -0.03em; }
 }
 .news-link::before { content: "↳ "; }
 
+.news-test .news-term { border-color: var(--amber); box-shadow: var(--shadow), 0 0 0 1px var(--amber-glow); }
+.news-test .win-status { color: var(--amber); }
+.news-test .win-status::before { background: var(--amber); box-shadow: 0 0 9px var(--amber); }
+.news-empty { color: var(--muted); font-size: 0.86rem; }
+
 /* ---- quick links ---- */
 .quick-links {
   display: grid;

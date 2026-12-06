@@ -1,5 +1,6 @@
 (() => {
-  const FEED = 'https://news.4chan-next.com/feed.json';
+  const TEST = new URLSearchParams(location.search).get('news') === 'test';
+  const FEED = TEST ? 'https://news.4chan-next.com/feed-test.json' : 'https://news.4chan-next.com/feed.json';
   const MAX = 3;
   const LABEL = { news: 'News', announcement: 'Update', urgent: 'Urgent' };
   const section = document.getElementById('news');
@@ -55,10 +56,20 @@
 
   const render = (feed) => {
     const now = Date.now();
+    if (TEST) {
+      section.classList.add('news-test');
+      const status = section.querySelector('.win-status');
+      if (status) status.textContent = 'test feed';
+    }
     const items = (Array.isArray(feed?.messages) ? feed.messages : [])
       .filter((m) => valid(m, now))
       .sort((a, b) => time(b.posted) - time(a.posted))
       .slice(0, MAX);
+    if (!items.length && TEST) {
+      list.append(el('li', 'news-item news-empty', 'The test feed is empty. Post a test message to see it here.'));
+      section.hidden = false;
+      return;
+    }
     if (!items.length) return;
     for (const m of items) {
       const li = el('li', `news-item type-${m.type}`);
@@ -80,7 +91,7 @@
     section.hidden = false;
   };
 
-  fetch(FEED, { cache: 'no-cache' })
+  fetch(TEST ? `${FEED}?t=${Date.now()}` : FEED, { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : null))
     .then(render)
     .catch(() => {});
