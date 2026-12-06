@@ -91,12 +91,16 @@
     if (m < 1) return 'now';
     if (m < 60) return `${m}m`;
     const h = Math.floor(m / 60);
-    return h < 24 ? `${h}h` : `${Math.floor(h / 24)}d`;
+    if (h < 24) return `${h}h`;
+    if (h < 24 * 7) return `${Math.floor(h / 24)}d`;
+    const d = new Date(p);
+    const md = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    return d.getFullYear() === new Date(now).getFullYear() ? md : `${md} ${d.getFullYear()}`;
   };
 
   const logLine = (m, now) => {
     const line = el('li', 'news-line');
-    const stamp = el('time', 'news-time', ago(time(m.posted), now).padStart(3));
+    const stamp = el('time', 'news-time', ago(time(m.posted), now));
     stamp.dateTime = new Date(time(m.posted)).toISOString();
     stamp.title = when(time(m.posted), now);
     line.append(stamp, el('span', 'news-title', m.title));

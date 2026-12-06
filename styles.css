@@ -480,22 +480,26 @@ h1 { margin: 0; font-weight: 800; letter-spacing: -0.03em; }
 .news .win-status::before { display: none; }
 .news-log {
   display: grid;
-  gap: 7px;
+  grid-template-columns: max-content minmax(0, 1fr);
+  row-gap: 2px;
   margin: 0;
   padding: 14px 18px 0;
   list-style: none;
   font-size: 0.8rem;
 }
-.news-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
-.news-time { color: var(--dim); white-space: pre; }
+.news-line { display: contents; }
+.news-time { grid-column: 1; padding-right: 12px; color: var(--dim); text-align: right; white-space: nowrap; }
+.news-line > :not(.news-time) { grid-column: 2; }
+.news-line:not(:first-child) > .news-time,
+.news-line:not(:first-child) > .news-title { margin-top: 7px; padding-top: 9px; border-top: 1px solid var(--line); }
 .news-title { color: var(--green); font-weight: 600; }
-.news-body { flex-basis: 100%; padding-left: calc(3ch + 10px); color: var(--muted); overflow-wrap: anywhere; }
-.news-line > .news-link { padding-left: calc(3ch + 10px); }
+.news-body { color: var(--muted); overflow-wrap: anywhere; }
+.news-link { justify-self: start; }
 .news-body a, .news-link { color: var(--green); }
 .news-body a:hover, .news-link:hover { color: var(--green-bright); }
 .news-link { font-weight: 600; }
 .news-link::before { content: "\21B3  "; }
-.news-empty { color: var(--muted); }
+.news-empty { grid-column: 1 / -1; color: var(--muted); }
 .news-cursor { display: flex; gap: 10px; align-items: center; margin: 0; padding: 7px 18px 14px; font-size: 0.8rem; }
 .news-caret { width: 8px; height: 14px; background: var(--green-bright); box-shadow: 0 0 8px var(--green-glow); animation: blink 1.05s steps(1) infinite; }
 .news-test { border-color: var(--amber); }
