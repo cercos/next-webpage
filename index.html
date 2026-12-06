@@ -34,6 +34,7 @@
         <a class="nav-cta" href="https://github.com/cercos/4chan-next/releases/latest/download/4chan-neXT.user.js">Install</a>
       </nav>
     </header>
+    <div class="banners" id="banners"></div>
 
     <main>
       <section class="hero">
@@ -91,6 +92,16 @@
           </div>
         </div>
 
+        <div class="news window" id="news" aria-label="News" hidden>
+          <div class="window-bar">
+            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="win-title">news.log</span>
+            <span class="win-status">tail -f</span>
+          </div>
+          <ul class="news-log" id="news-list"></ul>
+          <p class="news-cursor" aria-hidden="true"><span class="prompt">$</span><span class="news-caret"></span></p>
+        </div>
+
         <figure class="hero-media" data-reveal style="--d: 5">
           <div class="window">
             <div class="window-bar">
@@ -101,17 +112,6 @@
             <img src="assets/screenshot.png" alt="4chan-neXT interface running on a thread, dark theme">
           </div>
         </figure>
-      </section>
-
-      <section class="news" id="news" aria-label="News" hidden>
-        <div class="news-term window">
-          <div class="window-bar">
-            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="win-title">news</span>
-            <span class="win-status">latest</span>
-          </div>
-          <ul class="news-list" id="news-list"></ul>
-        </div>
       </section>
 
       <section class="quick-links" aria-label="Project links">

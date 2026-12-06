@@ -2,10 +2,11 @@
   const TEST = new URLSearchParams(location.search).get('news') === 'test';
   const FEED = TEST ? 'https://news.4chan-next.com/feed-test.json' : 'https://news.4chan-next.com/feed.json';
   const MAX = 3;
-  const LABEL = { news: 'News', announcement: 'Update', urgent: 'Urgent' };
+  const DISMISS_KEY = 'next-site-dismissed';
   const section = document.getElementById('news');
   const list = document.getElementById('news-list');
-  if (!section || !list) return;
+  const banners = document.getElementById('banners');
+  if (!section || !list || !banners) return;
 
   const time = (v) => {
     const t = typeof v === 'number' ? v : Date.parse(v);
@@ -32,8 +33,8 @@
     return n;
   };
 
-  const link = (href, text) => {
-    const a = el('a', null, text);
+  const link = (href, text, cls) => {
+    const a = el('a', cls, text);
     a.href = href;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
@@ -50,44 +51,80 @@
     if (last < text.length) parent.append(text.slice(last));
   };
 
+  const goodLink = (m) => m.link && typeof m.link.url === 'string' && /^https:\/\//.test(m.link.url) && typeof m.link.label === 'string' && m.link.label;
+
+  const dismissed = () => {
+    try { const v = JSON.parse(localStorage.getItem(DISMISS_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; }
+  };
+  const dismiss = (id) => {
+    try { localStorage.setItem(DISMISS_KEY, JSON.stringify([...dismissed().filter((x) => x !== id), id].slice(-50))); } catch {}
+  };
+
   const valid = (m, now) =>
-    m && typeof m.title === 'string' && m.title && LABEL[m.type] && !m.belowVersion &&
+    m && typeof m.id === 'string' && typeof m.title === 'string' && m.title &&
+    ['news', 'announcement', 'urgent'].includes(m.type) && !m.belowVersion &&
     time(m.posted) !== null && !(m.expires && time(m.expires) !== null && time(m.expires) <= now);
+
+  const banner = (m, now) => {
+    const b = el('div', `banner banner-${m.type}`);
+    b.setAttribute('role', m.type === 'urgent' ? 'alert' : 'status');
+    const inner = el('div', 'banner-inner');
+    inner.append(el('span', 'banner-tag', m.type === 'urgent' ? 'Urgent' : 'Update'), el('strong', 'banner-title', m.title));
+    if (typeof m.body === 'string' && m.body) {
+      const body = el('span', 'banner-body');
+      linkify(body, m.body);
+      inner.append(body);
+    }
+    if (goodLink(m)) inner.append(link(m.link.url, m.link.label, 'banner-link'));
+    inner.append(el('span', 'banner-when', when(time(m.posted), now)));
+    const close = el('button', 'banner-close', '✕');
+    close.type = 'button';
+    close.title = 'Dismiss';
+    close.setAttribute('aria-label', 'Dismiss');
+    close.addEventListener('click', () => { if (!TEST) dismiss(m.id); b.remove(); });
+    b.append(inner, close);
+    return b;
+  };
+
+  const ago = (p, now) => {
+    const h = Math.floor(Math.max(0, now - p) / 36e5);
+    return h < 1 ? 'now' : h < 24 ? `${h}h` : `${Math.floor(h / 24)}d`;
+  };
+
+  const logLine = (m, now) => {
+    const line = el('li', 'news-line');
+    const stamp = el('time', 'news-time', ago(time(m.posted), now).padStart(3));
+    stamp.dateTime = new Date(time(m.posted)).toISOString();
+    stamp.title = when(time(m.posted), now);
+    line.append(stamp, el('span', 'news-title', m.title));
+    if (typeof m.body === 'string' && m.body) {
+      const body = el('span', 'news-body');
+      linkify(body, m.body);
+      line.append(body);
+    }
+    if (goodLink(m)) line.append(link(m.link.url, m.link.label, 'news-link'));
+    return line;
+  };
 
   const render = (feed) => {
     const now = Date.now();
+    const all = (Array.isArray(feed?.messages) ? feed.messages : [])
+      .filter((m) => valid(m, now))
+      .sort((a, b) => time(b.posted) - time(a.posted));
+    const hidden = TEST ? [] : dismissed();
+    for (const type of ['urgent', 'announcement']) {
+      const m = all.find((x) => x.type === type && !hidden.includes(x.id));
+      if (m) banners.append(banner(m, now));
+    }
+    const news = all.filter((m) => m.type === 'news').slice(0, MAX);
     if (TEST) {
       section.classList.add('news-test');
       const status = section.querySelector('.win-status');
       if (status) status.textContent = 'test feed';
     }
-    const items = (Array.isArray(feed?.messages) ? feed.messages : [])
-      .filter((m) => valid(m, now))
-      .sort((a, b) => time(b.posted) - time(a.posted))
-      .slice(0, MAX);
-    if (!items.length && TEST) {
-      list.append(el('li', 'news-item news-empty', 'The test feed is empty. Post a test message to see it here.'));
-      section.hidden = false;
-      return;
-    }
-    if (!items.length) return;
-    for (const m of items) {
-      const li = el('li', `news-item type-${m.type}`);
-      const head = el('div', 'news-head');
-      head.append(el('span', 'news-tag', LABEL[m.type]), el('span', 'news-when', when(time(m.posted), now)));
-      li.append(head, el('h3', 'news-title', m.title));
-      if (typeof m.body === 'string' && m.body) {
-        const body = el('p', 'news-body');
-        linkify(body, m.body);
-        li.append(body);
-      }
-      if (m.link && typeof m.link.url === 'string' && /^https:\/\//.test(m.link.url) && typeof m.link.label === 'string') {
-        const a = link(m.link.url, m.link.label);
-        a.className = 'news-link';
-        li.append(a);
-      }
-      list.append(li);
-    }
+    if (!news.length && !TEST) return;
+    if (!news.length) list.append(el('li', 'news-line news-empty', 'The test feed has no News posts. Post one to see it here.'));
+    for (const m of [...news].reverse()) list.append(logLine(m, now));
     section.hidden = false;
   };
 
