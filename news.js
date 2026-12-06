@@ -1,4 +1,8 @@
 (() => {
+  /**
+   * @typedef {{ id: string, type: string, title: string, body?: string, posted: string | number,
+   *   expires?: string | number, belowVersion?: string, link?: { url: string, label: string } }} NewsMessage
+   */
   const TEST = new URLSearchParams(location.search).get('news') === 'test';
   const FEED = TEST ? 'https://news.4chan-next.com/feed-test.json' : 'https://news.4chan-next.com/feed.json';
   const MAX = 3;
@@ -51,6 +55,7 @@
     if (last < text.length) parent.append(text.slice(last));
   };
 
+  /** @param {NewsMessage} m */
   const goodLink = (m) => m.link && typeof m.link.url === 'string' && /^https:\/\//.test(m.link.url) && typeof m.link.label === 'string' && m.link.label;
 
   const dismissed = () => {
@@ -60,11 +65,19 @@
     try { localStorage.setItem(DISMISS_KEY, JSON.stringify([...dismissed().filter((x) => x !== id), id].slice(-50))); } catch {}
   };
 
+  /**
+   * @param {NewsMessage} m
+   * @param {number} now
+   */
   const valid = (m, now) =>
     m && typeof m.id === 'string' && typeof m.title === 'string' && m.title &&
     ['news', 'announcement', 'urgent'].includes(m.type) && !m.belowVersion &&
     time(m.posted) !== null && !(m.expires && time(m.expires) !== null && time(m.expires) <= now);
 
+  /**
+   * @param {NewsMessage} m
+   * @param {number} now
+   */
   const banner = (m, now) => {
     const b = el('div', `banner banner-${m.type}`);
     b.setAttribute('role', m.type === 'urgent' ? 'alert' : 'status');
@@ -106,6 +119,10 @@
     return d.getFullYear() === new Date(now).getFullYear() ? md : `${md} ${d.getFullYear()}`;
   };
 
+  /**
+   * @param {NewsMessage} m
+   * @param {number} now
+   */
   const logLine = (m, now) => {
     const line = el('li', 'news-line');
     const stamp = el('time', 'news-time', ago(time(m.posted), now));
@@ -121,6 +138,7 @@
     return line;
   };
 
+  /** @param {{ messages?: NewsMessage[] } | null} feed */
   const render = (feed) => {
     const now = Date.now();
     const all = (Array.isArray(feed?.messages) ? feed.messages : [])

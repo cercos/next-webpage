@@ -26,7 +26,7 @@
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
   --pixel: "Silkscreen", var(--mono);
 
-  font-family: var(--mono);
+  font-family: var(--mono), monospace;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -90,7 +90,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---- shared bits ---- */
 .eyebrow {
-  font-family: var(--pixel);
+  font-family: var(--pixel), monospace;
   font-size: 0.66rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -158,7 +158,7 @@ h1 { margin: 0; font-weight: 800; letter-spacing: -0.03em; }
 }
 .nav-links a:not(.nav-cta):hover::after { right: 0; }
 .nav-cta {
-  font-family: var(--pixel);
+  font-family: var(--pixel), monospace;
   font-size: 0.64rem;
   text-transform: uppercase;
   color: var(--bg);
@@ -277,7 +277,7 @@ h1 { margin: 0; font-weight: 800; letter-spacing: -0.03em; }
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-family: var(--mono);
+  font-family: var(--mono), monospace;
   font-size: 0.9rem;
   font-weight: 700;
   min-height: 50px;
@@ -405,7 +405,7 @@ h1 { margin: 0; font-weight: 800; letter-spacing: -0.03em; }
 .win-title { font-weight: 600; color: var(--ink); }
 .win-status {
   margin-left: auto;
-  font-family: var(--pixel);
+  font-family: var(--pixel), monospace;
   font-size: 0.56rem;
   text-transform: uppercase;
   color: var(--green);
@@ -442,7 +442,7 @@ h1 { margin: 0; font-weight: 800; letter-spacing: -0.03em; }
 .banner-inner { flex: 1; display: grid; gap: 4px; min-width: 0; }
 .banner-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .banner-tag {
-  font-family: var(--pixel);
+  font-family: var(--pixel), monospace;
   font-size: 0.6rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -536,7 +536,7 @@ h1 { margin: 0; font-weight: 800; letter-spacing: -0.03em; }
 .quick-links a:hover { background: #9cdb2c09; }
 .quick-links a:hover::before { transform: scaleY(1); }
 .ql-key {
-  font-family: var(--pixel);
+  font-family: var(--pixel), monospace;
   font-size: 0.6rem;
   text-transform: uppercase;
   color: var(--green);
