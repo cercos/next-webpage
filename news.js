@@ -68,21 +68,29 @@
   const banner = (m, now) => {
     const b = el('div', `banner banner-${m.type}`);
     b.setAttribute('role', m.type === 'urgent' ? 'alert' : 'status');
+    const wrap = el('div', 'banner-wrap');
     const inner = el('div', 'banner-inner');
-    inner.append(el('span', 'banner-tag', m.type === 'urgent' ? 'Urgent' : 'Update'), el('strong', 'banner-title', m.title));
-    if (typeof m.body === 'string' && m.body) {
-      const body = el('span', 'banner-body');
-      linkify(body, m.body);
-      inner.append(body);
+    const head = el('div', 'banner-head');
+    head.append(el('span', 'banner-tag', m.type === 'urgent' ? 'Urgent' : 'Update'), el('strong', 'banner-title', m.title), el('span', 'banner-when', when(time(m.posted), now)));
+    inner.append(head);
+    const hasBody = typeof m.body === 'string' && m.body;
+    if (hasBody || goodLink(m)) {
+      const text = el('p', 'banner-text');
+      if (hasBody) {
+        const body = el('span', 'banner-body');
+        linkify(body, m.body);
+        text.append(body);
+      }
+      if (goodLink(m)) text.append(link(m.link.url, m.link.label, 'banner-link'));
+      inner.append(text);
     }
-    if (goodLink(m)) inner.append(link(m.link.url, m.link.label, 'banner-link'));
-    inner.append(el('span', 'banner-when', when(time(m.posted), now)));
-    const close = el('button', 'banner-close', '✕');
+    const close = el('button', 'banner-close', '\u2715');
     close.type = 'button';
     close.title = 'Dismiss';
     close.setAttribute('aria-label', 'Dismiss');
     close.addEventListener('click', () => { if (!TEST) dismiss(m.id); b.remove(); });
-    b.append(inner, close);
+    wrap.append(inner, close);
+    b.append(wrap);
     return b;
   };
 

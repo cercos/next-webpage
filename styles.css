@@ -426,23 +426,21 @@ h1 { margin: 0; font-weight: 800; letter-spacing: -0.03em; }
 /* ---- banners ---- */
 .banners { position: relative; z-index: 30; }
 .banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 10px clamp(18px, 5vw, 64px);
+  padding: 14px clamp(18px, 5vw, 64px);
   border-bottom: 1px solid var(--line);
   background: linear-gradient(90deg, #9cdb2c14, transparent 70%), var(--bg-2);
   font-size: 0.84rem;
 }
 .banner-urgent { background: linear-gradient(90deg, #dbb32c1f, transparent 70%), var(--bg-2); }
-.banner-inner {
-  flex: 1;
+.banner-wrap {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-  min-width: 0;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 880px;
+  margin: 0 auto;
 }
+.banner-inner { flex: 1; display: grid; gap: 4px; min-width: 0; }
+.banner-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .banner-tag {
   font-family: var(--pixel);
   font-size: 0.6rem;
@@ -452,11 +450,12 @@ h1 { margin: 0; font-weight: 800; letter-spacing: -0.03em; }
 }
 .banner-urgent .banner-tag { color: var(--amber); text-shadow: 0 0 10px var(--amber-glow); }
 .banner-title { color: var(--ink); font-weight: 700; }
-.banner-body { color: var(--muted); overflow-wrap: anywhere; }
+.banner-when { margin-left: auto; color: var(--dim); font-size: 0.74rem; }
+.banner-text { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
 .banner-body a, .banner-link { color: var(--green); font-weight: 600; }
 .banner-urgent .banner-body a, .banner-urgent .banner-link { color: var(--amber); }
+.banner-link { margin-left: 10px; white-space: nowrap; }
 .banner-link::before { content: "\21B3  "; }
-.banner-when { color: var(--dim); font-size: 0.74rem; }
 .banner-close {
   flex: none;
   padding: 0 4px;
