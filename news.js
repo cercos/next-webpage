@@ -87,8 +87,11 @@
   };
 
   const ago = (p, now) => {
-    const h = Math.floor(Math.max(0, now - p) / 36e5);
-    return h < 1 ? 'now' : h < 24 ? `${h}h` : `${Math.floor(h / 24)}d`;
+    const m = Math.floor(Math.max(0, now - p) / 6e4);
+    if (m < 1) return 'now';
+    if (m < 60) return `${m}m`;
+    const h = Math.floor(m / 60);
+    return h < 24 ? `${h}h` : `${Math.floor(h / 24)}d`;
   };
 
   const logLine = (m, now) => {
