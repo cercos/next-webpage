@@ -22,6 +22,8 @@
 
   --shadow: 0 24px 70px -20px #000d, 0 4px 18px -6px #0009;
   --notch: 11px;
+  --diag: linear-gradient(to bottom right, transparent 50%, var(--green) 50%, var(--green) calc(50% + 1.6px), transparent calc(50% + 1.6px)) left top / var(--notch) var(--notch) no-repeat border-box,
+    linear-gradient(to bottom right, transparent calc(50% - 1.6px), var(--green) calc(50% - 1.6px), var(--green) 50%, transparent 50%) right bottom / var(--notch) var(--notch) no-repeat border-box;
 
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
   --pixel: "Silkscreen", var(--mono);
@@ -299,11 +301,12 @@ h1 { margin: 0; font-weight: 800; letter-spacing: -0.03em; }
   box-shadow: 0 14px 36px -10px var(--green-glow), 0 0 26px var(--green-glow);
   transform: translateY(-2px);
 }
-.button.secondary { color: var(--ink); background: #ffffff05; }
+/* --diag: a green line along both cut corners (the clip hides the border there) */
+.button.secondary { color: var(--ink); background: var(--diag), #ffffff05; }
 .button.secondary:hover {
   border-color: var(--green);
   color: var(--green-bright);
-  background: #9cdb2c12;
+  background: var(--diag), #9cdb2c12;
   transform: translateY(-2px);
 }
 
